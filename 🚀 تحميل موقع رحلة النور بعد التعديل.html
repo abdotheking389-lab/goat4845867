@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>رحلة النور | السيرة النبوية الشريفة</title>
+<style>
+
+body{
+font-family:Tahoma,sans-serif;
+background:#0f172a;
+color:white;
+margin:0;
+line-height:1.9;
+}
+
+header{
+text-align:center;
+padding:70px 20px;
+background:linear-gradient(#14532d,#0f172a);
+}
+
+h1{
+color:gold;
+font-size:3rem;
+}
+
+section{
+max-width:1000px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:#1e293b;
+padding:20px;
+margin:15px 0;
+border-radius:15px;
+border-right:5px solid gold;
+transition:.4s;
+}
+
+.active-card{
+border:3px solid gold;
+box-shadow:0 0 20px gold;
+transform:scale(1.02);
+}
+
+h2{
+color:gold;
+}
+
+.controls{
+text-align:center;
+margin:20px;
+}
+
+button{
+margin:5px;
+padding:12px 18px;
+border:none;
+border-radius:12px;
+background:gold;
+color:black;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+footer{
+text-align:center;
+padding:25px;
+background:#111827;
+}
+
+.correct{
+color:#00ff88;
+font-weight:bold;
+margin-top:8px;
+}
+
+
+/* إضافات النسخة المطورة */
+#nl-badge-frame{display:none!important}
+.quiz-question{padding:14px 0;border-bottom:1px solid #4b5563}
+.quiz-question label{display:block;margin:5px 0;cursor:pointer}
+.quiz-question input{accent-color:#eab308}
+.match-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.match-row label{min-width:150px;flex:1}
+.match-row select, #voiceSelect{flex:1;min-width:170px;max-width:100%;padding:11px;border-radius:9px;border:2px solid #eab308;background:#0f172a;color:white}
+#voiceSelect{margin:8px}
+.feedback{margin:4px 0;font-weight:bold}
+.good{color:#86efac}.bad{color:#fca5a5}
+.note{color:#d1d5db;font-size:.95rem}
+.video-link{display:inline-block;background:#eab308;color:#111827;border-radius:12px;padding:10px 16px;text-decoration:none;font-weight:bold}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:3px}
+@media(max-width:480px){h1{font-size:2rem}header{padding:30px 12px}.controls{margin:10px}}</style>
+</head>
+<body>
+<header>
+<h1>🌙 رحلة النور</h1>
+<p>
+السيرة النبوية الشريفة ومواقف خير الخلق ﷺ
+</p>
+</header>
+<div class="controls">
+<label for="voiceSelect">اختر الصوت العربي: <select id="voiceSelect"><option value="auto">اختيار تلقائي (الأكثر طبيعية)</option></select></label><button onclick="loadVoice()">
+🔊 تفعيل الصوت
+</button>
+<button onclick="startReading()">
+▶ تشغيل
+</button>
+<button onclick="pauseReading()">
+⏸ إيقاف مؤقت
+</button>
+<button onclick="resumeReading()">
+▶ استكمال
+</button>
+<button onclick="stopReading()">
+⏹ إيقاف
+</button>
+<button onclick="prevCard()">
+⏮ السابق
+</button>
+<button onclick="nextCard()">
+⏭ التالي
+</button>
+<p aria-live="polite" class="note" id="voiceStatus">الصوت يعتمد على الأصوات العربية المثبتة على جهازك.</p></div>
+<section>
+<div class="card">
+<h2>الميلاد والنشأة</h2>
+<p>
+ولد النبي محمد ﷺ في مكة المكرمة عام الفيل.
+توفي والده قبل ولادته وكفله جده عبد المطلب ثم عمه أبو طالب.
+</p>
+</div>
+<div class="card">
+<h2>قبل البعثة</h2>
+<p>
+عرف بين قومه بالصادق الأمين.
+وعمل بالتجارة واشتهر بالأمانة والصدق.
+</p>
+</div>
+<div class="card">
+<h2>نزول الوحي</h2>
+<p>
+نزل جبريل عليه السلام بالوحي
+في غار حراء عندما بلغ الأربعين من عمره.
+</p>
+</div>
+<div class="card">
+<h2>الدعوة إلى الإسلام</h2>
+<p>
+بدأ الدعوة سرًا ثم جهر بها
+وصبر على الأذى في سبيل نشر الإسلام.
+</p>
+</div>
+<div class="card">
+<h2>عام الحزن</h2>
+<p>
+توفيت خديجة رضي الله عنها
+وتوفي أبو طالب في عام واحد.
+</p>
+</div>
+<div class="card">
+<h2>الإسراء والمعراج</h2>
+<p>
+أسرى الله بنبيه من المسجد الحرام
+إلى المسجد الأقصى ثم عرج به إلى السموات.
+</p>
+</div>
+<div class="card">
+<h2>الهجرة إلى المدينة</h2>
+<p>
+هاجر النبي ﷺ إلى المدينة المنورة
+وبنى المسجد النبوي الشريف.
+</p>
+</div>
+<div class="card">
+<h2>غزوة بدر</h2>
+<p>
+كانت أول انتصار كبير للمسلمين.
+</p>
+</div>
+<div class="card">
+<h2>غزوة أحد</h2>
+<p>
+تعلم المسلمون فيها دروسًا عظيمة
+في الطاعة والصبر والثبات.
+</p>
+</div>
+<div class="card">
+<h2>صلح الحديبية</h2>
+<p>
+كان سببًا في انتشار الإسلام
+ودخول الكثير من الناس فيه.
+</p>
+</div>
+<div class="card">
+<h2>فتح مكة</h2>
+<p>
+دخل النبي ﷺ مكة منتصرًا
+وعفا عن أهلها وقال:
+اذهبوا فأنتم الطلقاء.
+</p>
+</div>
+<div class="card">
+<h2>حجة الوداع</h2>
+<p>
+ألقى النبي ﷺ خطبة عظيمة
+أوصى فيها المسلمين بالتمسك بدين الله.
+</p>
+</div>
+<div class="card">
+<h2>وفاة النبي ﷺ</h2>
+<p>
+انتقل إلى الرفيق الأعلى
+بعد أن بلغ الرسالة وأدى الأمانة.
+</p>
+</div>
+<div class="card">
+<h2>رحمته بالأطفال</h2>
+<p>
+كان يلاعب الأطفال ويسلم عليهم
+ويعاملهم برحمة ولين.
+</p>
+</div>
+<div class="card">
+<h2>تواضعه ﷺ</h2>
+<p>
+كان يساعد أهل بيته
+ويجلس مع الفقراء والمساكين.
+</p>
+</div>
+<div class="card">
+<h2>معجزاته ﷺ</h2>
+<p>
+من معجزاته الإسراء والمعراج
+وانشقاق القمر بإذن الله.
+</p>
+</div>
+<div class="card" id="videoCard"><h2>🎬 شاهد مختصر السيرة النبوية</h2><p>فيديو: «مختصر السيرة النبوية كاملة في ٢٠ دقيقة»، قراءة لمطوية «السراج المنير» لخميس الشهومي، على يوتيوب.</p><a class="video-link" href="https://www.youtube.com/watch?v=xj840XyWe_M" rel="noopener noreferrer" target="_blank">▶ مشاهدة الفيديو على يوتيوب</a><p class="note">للتوسع والتدقيق، راجع المصادر المعتمدة للسيرة؛ رابط الفيديو تعليمي ولا يُعد اعتمادًا علميًا مستقلًا لكل محتواه.</p></div><div class="card" id="quizCard"><h2>📝 اختبار السيرة النبوية</h2><p>10 أسئلة اختيار من متعدد و5 أسئلة توصيل؛ الدرجة النهائية 15.</p><fieldset class="quiz-question" data-answer="0" style="border:0;min-width:0"><legend>1. في أي عام وُلِد النبي ﷺ؟</legend><label><input name="q0" type="radio" value="0"/> عام الفيل</label><label><input name="q0" type="radio" value="1"/> عام الهجرة</label><label><input name="q0" type="radio" value="2"/> عام الوفود</label><p aria-live="polite" class="feedback" id="feedback0"></p></fieldset><fieldset class="quiz-question" data-answer="1" style="border:0;min-width:0"><legend>2. أين نزل الوحي أول مرة؟</legend><label><input name="q1" type="radio" value="0"/> غار ثور</label><label><input name="q1" type="radio" value="1"/> غار حراء</label><label><input name="q1" type="radio" value="2"/> المسجد النبوي</label><p aria-live="polite" class="feedback" id="feedback1"></p></fieldset><fieldset class="quiz-question" data-answer="2" style="border:0;min-width:0"><legend>3. بأي لقب اشتهر النبي ﷺ قبل البعثة؟</legend><label><input name="q2" type="radio" value="0"/> الفاروق</label><label><input name="q2" type="radio" value="1"/> سيف الله</label><label><input name="q2" type="radio" value="2"/> الصادق الأمين</label><p aria-live="polite" class="feedback" id="feedback2"></p></fieldset><fieldset class="quiz-question" data-answer="0" style="border:0;min-width:0"><legend>4. كم كان عمر النبي ﷺ عند نزول الوحي؟</legend><label><input name="q3" type="radio" value="0"/> 40 عامًا</label><label><input name="q3" type="radio" value="1"/> 30 عامًا</label><label><input name="q3" type="radio" value="2"/> 50 عامًا</label><p aria-live="polite" class="feedback" id="feedback3"></p></fieldset><fieldset class="quiz-question" data-answer="1" style="border:0;min-width:0"><legend>5. إلى أي مدينة هاجر النبي ﷺ؟</legend><label><input name="q4" type="radio" value="0"/> الطائف</label><label><input name="q4" type="radio" value="1"/> المدينة المنورة</label><label><input name="q4" type="radio" value="2"/> القدس</label><p aria-live="polite" class="feedback" id="feedback4"></p></fieldset><fieldset class="quiz-question" data-answer="2" style="border:0;min-width:0"><legend>6. ما الغزوة التي كانت أول انتصار كبير للمسلمين؟</legend><label><input name="q5" type="radio" value="0"/> أُحد</label><label><input name="q5" type="radio" value="1"/> الخندق</label><label><input name="q5" type="radio" value="2"/> بدر</label><p aria-live="polite" class="feedback" id="feedback5"></p></fieldset><fieldset class="quiz-question" data-answer="0" style="border:0;min-width:0"><legend>7. ما اسم زوجة النبي ﷺ التي توفيت في عام الحزن؟</legend><label><input name="q6" type="radio" value="0"/> خديجة رضي الله عنها</label><label><input name="q6" type="radio" value="1"/> عائشة رضي الله عنها</label><label><input name="q6" type="radio" value="2"/> حفصة رضي الله عنها</label><p aria-live="polite" class="feedback" id="feedback6"></p></fieldset><fieldset class="quiz-question" data-answer="1" style="border:0;min-width:0"><legend>8. ما الحدث الذي انتقل فيه النبي ﷺ من المسجد الحرام إلى المسجد الأقصى؟</legend><label><input name="q7" type="radio" value="0"/> الهجرة</label><label><input name="q7" type="radio" value="1"/> الإسراء</label><label><input name="q7" type="radio" value="2"/> صلح الحديبية</label><p aria-live="polite" class="feedback" id="feedback7"></p></fieldset><fieldset class="quiz-question" data-answer="0" style="border:0;min-width:0"><legend>9. ما اسم الصلح الذي ساعد على انتشار الإسلام؟</legend><label><input name="q8" type="radio" value="0"/> صلح الحديبية</label><label><input name="q8" type="radio" value="1"/> بيعة العقبة الأولى</label><label><input name="q8" type="radio" value="2"/> وثيقة المدينة</label><p aria-live="polite" class="feedback" id="feedback8"></p></fieldset><fieldset class="quiz-question" data-answer="2" style="border:0;min-width:0"><legend>10. أين ألقى النبي ﷺ خطبة حجة الوداع؟</legend><label><input name="q9" type="radio" value="0"/> في غار حراء</label><label><input name="q9" type="radio" value="1"/> في بدر</label><label><input name="q9" type="radio" value="2"/> بعرفة</label><p aria-live="polite" class="feedback" id="feedback9"></p></fieldset><h3>🔗 أسئلة التوصيل: وصّل المكان أو الحدث بوصفه المناسب</h3><p class="note">اختر من القائمة المقابلة لكل بند.</p><div class="match-row"><label for="m0">1. غار حراء</label><select aria-label="توصيل غار حراء" data-answer="revelation" id="m0"><option value="">اختر الإجابة</option><option value="birth">مولد النبي ﷺ</option><option value="hijra">الهجرة النبوية</option><option value="revelation">نزول الوحي لأول مرة</option><option value="treaty">الصلح الذي ساهم في انتشار الإسلام</option><option value="badr">أول انتصار كبير للمسلمين</option></select><span aria-live="polite" class="feedback" id="mf0"></span></div><div class="match-row"><label for="m1">2. مكة المكرمة</label><select aria-label="توصيل مكة المكرمة" data-answer="birth" id="m1"><option value="">اختر الإجابة</option><option value="birth">مولد النبي ﷺ</option><option value="hijra">الهجرة النبوية</option><option value="revelation">نزول الوحي لأول مرة</option><option value="treaty">الصلح الذي ساهم في انتشار الإسلام</option><option value="badr">أول انتصار كبير للمسلمين</option></select><span aria-live="polite" class="feedback" id="mf1"></span></div><div class="match-row"><label for="m2">3. المدينة المنورة</label><select aria-label="توصيل المدينة المنورة" data-answer="hijra" id="m2"><option value="">اختر الإجابة</option><option value="birth">مولد النبي ﷺ</option><option value="hijra">الهجرة النبوية</option><option value="revelation">نزول الوحي لأول مرة</option><option value="treaty">الصلح الذي ساهم في انتشار الإسلام</option><option value="badr">أول انتصار كبير للمسلمين</option></select><span aria-live="polite" class="feedback" id="mf2"></span></div><div class="match-row"><label for="m3">4. غزوة بدر</label><select aria-label="توصيل غزوة بدر" data-answer="badr" id="m3"><option value="">اختر الإجابة</option><option value="birth">مولد النبي ﷺ</option><option value="hijra">الهجرة النبوية</option><option value="revelation">نزول الوحي لأول مرة</option><option value="treaty">الصلح الذي ساهم في انتشار الإسلام</option><option value="badr">أول انتصار كبير للمسلمين</option></select><span aria-live="polite" class="feedback" id="mf3"></span></div><div class="match-row"><label for="m4">5. صلح الحديبية</label><select aria-label="توصيل صلح الحديبية" data-answer="treaty" id="m4"><option value="">اختر الإجابة</option><option value="birth">مولد النبي ﷺ</option><option value="hijra">الهجرة النبوية</option><option value="revelation">نزول الوحي لأول مرة</option><option value="treaty">الصلح الذي ساهم في انتشار الإسلام</option><option value="badr">أول انتصار كبير للمسلمين</option></select><span aria-live="polite" class="feedback" id="mf4"></span></div><button id="checkBtn" type="button">✅ تصحيح الاختبار</button><button id="resetBtn" type="button">↻ إعادة المحاولة</button><h3 aria-live="polite" id="result"></h3></div>
+</section>
+<footer>
+صلى الله وسلم وبارك على نبينا محمد ﷺ
+</footer>
+<script>
+'use strict';
+const cards=[...document.querySelectorAll('section > .card')].filter(c=>c.id!=='quizCard'&&c.id!=='videoCard');
+let currentIndex=0,utterance=null,session=0,voiceList=[];
+const synth=window.speechSynthesis;
+const voiceSelect=document.getElementById('voiceSelect');
+const voiceStatus=document.getElementById('voiceStatus');
+function arabicVoices(){
+  if(!synth){voiceStatus.textContent='المتصفح لا يدعم القراءة الصوتية.';return;}
+  voiceList=synth.getVoices().filter(v=>/^ar([_-]|$)/i.test(v.lang));
+  const prior=voiceSelect.value;
+  voiceSelect.replaceChildren(new Option('اختيار تلقائي (الأكثر طبيعية)','auto'));
+  voiceList.forEach(v=>voiceSelect.add(new Option(v.name+' ('+v.lang+')',v.voiceURI)));
+  voiceSelect.value=[...voiceSelect.options].some(o=>o.value===prior)?prior:'auto';
+  voiceStatus.textContent=voiceList.length?'تم العثور على '+voiceList.length+' صوت عربي. يمكنك تجربة الأصوات لاختيار الأنسب.':'لم أجد صوتًا عربيًا مثبتًا. أضف صوتًا عربيًا من إعدادات الجهاز للحصول على نطق طبيعي.';
+}
+function bestVoice(){
+  if(voiceSelect.value!=='auto')return voiceList.find(v=>v.voiceURI===voiceSelect.value)||null;
+  return [...voiceList].sort((a,b)=>voiceRank(b)-voiceRank(a))[0]||null;
+}
+function voiceRank(v){return (/natural|neural|online|premium|enhanced/i.test(v.name)?6:0)+(v.localService?2:0)+(/ar-SA/i.test(v.lang)?1:0);}
+function speak(text,onDone){
+  if(!synth){voiceStatus.textContent='القراءة الصوتية غير مدعومة في هذا المتصفح.';return;}
+  const token=session;
+  utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang='ar-SA';utterance.rate=0.97;utterance.pitch=1;utterance.volume=1;
+  const voice=bestVoice();if(voice)utterance.voice=voice;
+  utterance.onend=()=>{if(token===session&&onDone)onDone();};
+  utterance.onerror=e=>{if(token===session&&e.error!=='canceled'&&e.error!=='interrupted')voiceStatus.textContent='تعذر تشغيل الصوت. جرّب صوتًا آخر أو متصفحًا مختلفًا.';};
+  synth.speak(utterance);
+}
+function cancelAudio(){session++;if(synth)synth.cancel();}
+function loadVoice(){cancelAudio();speak('أهلًا بك في رحلة النور. هيا نتعرف على السيرة النبوية.');}
+function highlightCard(index){cards.forEach(c=>c.classList.remove('active-card'));const card=cards[index];if(card){card.classList.add('active-card');card.scrollIntoView({behavior:'smooth',block:'center'});}}
+function readCard(index){if(index<0||index>=cards.length)return;currentIndex=index;highlightCard(index);const card=cards[index];const title=card.querySelector('h2')?.textContent||'';const text=card.querySelector('p')?.textContent||'';speak(title+'. '+text,()=>{if(currentIndex+1<cards.length)readCard(currentIndex+1);});}
+function startReading(){cancelAudio();readCard(0);}
+function pauseReading(){if(synth)synth.pause();}
+function resumeReading(){if(synth)synth.resume();}
+function stopReading(){cancelAudio();cards.forEach(c=>c.classList.remove('active-card'));}
+function nextCard(){cancelAudio();readCard(Math.min(currentIndex+1,cards.length-1));}
+function prevCard(){cancelAudio();readCard(Math.max(0,currentIndex-1));}
+function checkQuiz(){
+  let score=0,answered=0;
+  const questions=[...document.querySelectorAll('.quiz-question')];
+  questions.forEach((q,i)=>{
+    const selected=q.querySelector('input:checked');const correct=q.dataset.answer;
+    const fb=document.getElementById('feedback'+i);
+    const right=selected&&selected.value===correct;
+    if(selected)answered++;
+    if(right)score++;
+    const labels=[...q.querySelectorAll('label')];
+    fb.textContent=right?'✓ إجابة صحيحة':'✗ الإجابة الصحيحة: '+labels[Number(correct)].textContent.trim();
+    fb.className='feedback '+(right?'good':'bad');
+  });
+  for(let i=0;i<5;i++){
+    const sel=document.getElementById('m'+i),fb=document.getElementById('mf'+i);
+    if(sel.value)answered++;
+    const right=sel.value===sel.dataset.answer;
+    if(right)score++;
+    const opt=[...sel.options].find(o=>o.value===sel.dataset.answer);
+    fb.textContent=right?'✓ صحيح':'✗ '+opt.textContent;
+    fb.className='feedback '+(right?'good':'bad');
+  }
+  const message='درجتك: '+score+' من 15'+(answered<15?' | أجبت عن '+answered+' من 15 سؤالًا.':'')+(score===15?' 🏆 ممتاز!':score>=10?' ⭐ أحسنت!':' 📚 راجع الدروس وحاول مجددًا.');
+  document.getElementById('result').textContent=message;
+  cancelAudio();speak('درجتك '+score+' من خمسة عشر.');
+}
+function resetQuiz(){
+  document.querySelectorAll('.quiz-question input').forEach(i=>i.checked=false);
+  document.querySelectorAll('.match-row select').forEach(s=>s.value='');
+  document.querySelectorAll('.feedback').forEach(e=>{e.textContent='';e.className='feedback';});
+  document.getElementById('result').textContent='';
+}
+document.getElementById('checkBtn').addEventListener('click',checkQuiz);
+document.getElementById('resetBtn').addEventListener('click',resetQuiz);
+voiceSelect.addEventListener('change',()=>{cancelAudio();});
+if(synth){arabicVoices();synth.addEventListener('voiceschanged',arabicVoices);}else voiceStatus.textContent='المتصفح لا يدعم الصوت.';
+</script>
+</body>
+</html>
